@@ -1,0 +1,86 @@
+[
+  {
+    "id": 2,
+    "nombre": "FLASH Forward - Preludio a Noches Oscuras: Death Metal",
+    "precio": 19000.00,
+    "descripcion": "Su nombre es Wally West, y supo ser el hombre más rápido del mundo. O sea, hasta que el Multiverso fue reescrito sin él ni su familia. Wally regresó y trató de hacerlo funcionar, pero el daño ya estaba hecho.",
+    "imagen": "flash.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "SUPERMAN: EL HOMBRE DE ACERO",
+    "precio": 19000.00,
+    "descripcion": "¡SUPERMAN SE ALZA EN VUELO! Luego de la Crisis en Tierras Infinitas, la estrella de los cómics John Byrne reimaginó el origen y los primeros días de Superman en una miniserie que lo presentó ante toda nueva generación de lectores.",
+    "imagen": "superman.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "WONDER WOMAN: Año Uno",
+    "precio": 22000.00,
+    "descripcion": "Antes de ser Wonder Woman, Diana de Temiscira era la princesa de las amazonas. Ella y sus hermanas eran guerreras, pero su hogar en la isla era pacífico… hasta que el mundo del hombre irrumpió en su paraíso por primera vez.",
+    "imagen": "wonder.jpg"
+  },
+  {
+    "id": 6,
+    "nombre": "El JOKER Vol.3",
+    "precio": 18000.00,
+    "descripcion": "En la icónica historia BATMAN: LA BROMA ASESINA, los caminos del Joker y el Comisionado Gordon se vieron inextricablemente unidos cuando el villano dejó en silla de ruedas a Bárbara y cambió para siempre a la familia de James.",
+    "imagen": "jocker.jpg"
+  },
+  {
+    "id": 7,
+    "nombre": "TITANES: FUERA DE LAS SOMBRAS",
+    "precio": 14000.00,
+    "descripcion": "¡DE LAS PÁGINAS DE NIGHTWING LLEGA UNA NUEVA AVENTURA EN EQUIPO! La Liga de la Justicia ha caído, ¡y solo los Titanes pueden salvarnos ahora! Tras la Crisis Oscura, el mundo se ha quedado sin la Liga de la Justicia.",
+    "imagen": "titanes.jpg"
+  },
+  {
+    "id": 8,
+    "nombre": "DEADPOOL: 30 AÑOS DE LOCURA",
+    "precio": 30000.00,
+    "descripcion": "Se llama Deadpool, aunque tal vez lo conozcas como el Mercenario Bocón, y es que habla sin parar hasta que quien lo escucha cae desmayado. Tal vez ese sea su mayor superpoder, más que su capacidad de autocuración, su puntería perfecta o su carencia de escrúpulos.",
+    "imagen": "deadpool.jpg"
+  },
+  {
+    "id": 9,
+    "nombre": "¿DÓNDE ESTÁN LOS AVENGERS?",
+    "precio": 26000.00,
+    "descripcion": "Los héroes más poderosos del planeta han desaparecido misteriosamente. Mientras el caos se apodera del mundo, nuevos aliados y viejos enemigos emergen. ¿Quién está detrás de todo… y podrán los Avengers regresar a tiempo?",
+    "imagen": "avengers.jpg"
+  },
+  {
+    "id": 10,
+    "nombre": "GREEN LANTERN: Justicia Intergaláctica",
+    "precio": 26000.00,
+    "descripcion": "Cuando el Green Lantern Hal Jordan se encuentra con un alien escondido a plena vista, desata una cadena de eventos que sacude a los Green Lantern Corps hasta sus cimientos.",
+    "imagen": "green.jpg"
+  },
+  {
+    "id": 11,
+    "nombre": "BATMAN/SUPERMAN: LOS MEJORES DEL MUNDO VOL. 2",
+    "precio": 20000.00,
+    "descripcion": "¿Quién es el Trueno Maravilla? ¡Dick Grayson está atrapado en el pasado! Los mejores del mundo tendrán que buscar una forma creativa de traerlo de vuelta. Y después... ¡conoce al ayudante perdido de Superman!",
+    "imagen": "batsup.jpg"
+  },
+  {
+    "id": 12,
+    "nombre": "CATWOMAN: SI VAS A ROMA",
+    "precio": 18000.00,
+    "descripcion": "¡UN MISTERIO QUE SOLO CATWOMAN PUEDE RESOLVER! Es la gata ladrona más escurridiza del planeta y, además, la adversaria y amante de Batman. Pero ni la Ciudad de Gotham ni el Caballero Oscuro pueden contenerla.",
+    "imagen": "cat.jpg"
+  },
+  {
+    "id": 29,
+    "nombre": "Aquaman Año Uno",
+    "precio": 20000.00,
+    "descripcion": "Siempre fue llamado de muchas maneras. Esposo. Rey. Héroe. Pero no siempre fue así. Su turbulenta vida atravesó aguas intranquilas y mareas violentas, y para llegar a ser el mítico Aquaman primero tuvo que ser un indefenso bebé bajo el agua.",
+    "imagen": "aquaman.jpg"
+  },
+  {
+    "id": 32,
+    "nombre": "BATMAN: Tres Jokers",
+    "precio": 22000.00,
+    "descripcion": "Batman no entiende cómo ni por qué, pero un hecho es cierto: el hombre al que ha estado persiguiendo durante toda su vida no es solo un hombre en absoluto. Hay tres Jokers.",
+    "imagen": "batman.jpg"
+  }
+]
