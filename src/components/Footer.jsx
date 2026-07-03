@@ -6,7 +6,7 @@ const Footer = () => {
             <div className='container'>
                 <div className='row gy-4 align-items-center'>
                     <div className='col-md-6'>
-                        <div className='footer-brand'>ComicsGood</div>
+                        <div className='footer-brand'>ComicGood</div>
                         <p className='footer-text'>Comics y coleccionables con un diseño moderno y una experiencia visual agradable.</p>
                         <div className='social-links'>
                     <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>

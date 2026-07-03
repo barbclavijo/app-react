@@ -1,4 +1,4 @@
-import logo from '../assets/logo3.jpg'
+import logo from '../assets/logofinal.png'
 import React from 'react'
 
 export const Header = () => {

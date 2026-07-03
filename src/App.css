@@ -1,14 +1,14 @@
 header {
-  background-color: #111827;
+  background-color: black;
 
 }
 
 
 
 .header-logo {
-  width: 100px;
-  height: 100px;
-  object-fit:cover;
+  width: 300px;
+  height: 300px;
+  
 }
 
 .header-title {
@@ -133,4 +133,47 @@ header {
 
 nav a.active {
   border-bottom: 2px solid #ffffff;
+}
+
+/* Product detail modal styles */
+.product-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.product-modal-content {
+  background: #fff;
+  max-width: 720px;
+  width: 100%;
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.product-modal-content img {
+  max-height: 320px;
+  width: auto;
+  object-fit: cover;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.product-detail-image-wrapper {
+  width: 100%;
+  border-radius: 0.75rem;
+  background: #f8f9fa;
+  padding: 1rem;
+}
+
+.product-detail-image {
+  width: 100%;
+  height: auto;
+  display: block;
 }
