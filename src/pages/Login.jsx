@@ -20,7 +20,6 @@ const Login = () => {
       return
     }
 
-    // login with user object
     login({ id: found.id, nombre: found.nombre, email: found.email, role: found.role })
     navigate('/')
   }

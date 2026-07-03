@@ -1,10 +1,11 @@
 import React from 'react'
 import { useParams, Link } from 'react-router-dom'
-import products from '../data/products.json'
+import { useProducts } from '../context/ProductsContext'
 
 const Detail = () => {
   const { id } = useParams()
-  const product = products.find((item) => String(item.id) === id)
+  const { findProductById } = useProducts()
+  const product = findProductById(id)
 
   if (!product) {
     return (

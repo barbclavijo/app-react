@@ -1,38 +1,25 @@
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useState } from 'react'
 import { AuthContext } from '../context/AuthContext'
-import productsSeed from '../data/products.json'
+import { useProducts } from '../context/ProductsContext'
 import ProductForm from '../components/ProductForm'
-
-const STORAGE_KEY = 'products_v1'
 
 const Dashboard = () => {
   const { user, isAdmin } = useContext(AuthContext)
-  const [products, setProducts] = useState([])
+  const { products, addProduct, updateProduct, deleteProduct } = useProducts()
   const [editing, setEditing] = useState(null)
   const [adding, setAdding] = useState(false)
 
-  useEffect(() => {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) setProducts(JSON.parse(raw))
-    else setProducts(productsSeed)
-  }, [])
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(products))
-  }, [products])
-
   const handleDelete = (id) => {
     if (!window.confirm('¿Eliminar producto?')) return
-    setProducts((p) => p.filter((x) => x.id !== id))
+    deleteProduct(id)
   }
 
   const handleSave = (product) => {
     if (product.id) {
-      setProducts((p) => p.map((it) => (it.id === product.id ? product : it)))
+      updateProduct(product)
       setEditing(null)
     } else {
-      const nextId = products.reduce((m, r) => Math.max(m, r.id), 0) + 1
-      setProducts((p) => [{ ...product, id: nextId }, ...p])
+      addProduct(product)
       setAdding(false)
     }
   }

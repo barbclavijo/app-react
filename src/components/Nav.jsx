@@ -22,9 +22,11 @@ const Nav = () => {
             <li className='nav-item'>
               <NavLink to='/' className={({ isActive }) => `nav-link ${isActive ? 'active' : 'text-white'}`}>Inicio</NavLink>
             </li>
-            <li className='nav-item'>
-              <NavLink to='/contact' className={({ isActive }) => `nav-link ${isActive ? 'active' : 'text-white'}`}>Contacto</NavLink>
-            </li>
+            {!isAdmin && (
+              <li className='nav-item'>
+                <NavLink to='/contact' className={({ isActive }) => `nav-link ${isActive ? 'active' : 'text-white'}`}>Contacto</NavLink>
+              </li>
+            )}
             {isAuthenticated ? (
               <>
                 {isAdmin && (

@@ -1,6 +1,9 @@
-﻿import React, { useState } from 'react'
+﻿import React, { useContext, useState } from 'react'
+import { Navigate } from 'react-router-dom'
+import { AuthContext } from '../context/AuthContext'
 
 const Contact = () => {
+  const { isAdmin } = useContext(AuthContext)
   const [form, setForm] = useState({ nombre: '', numero: '', email: '', mensaje: '' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('')
@@ -37,6 +40,10 @@ const Contact = () => {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }))
     }
+  }
+
+  if (isAdmin) {
+    return <Navigate to='/dashboard' replace />
   }
 
   const handleSubmit = (event) => {

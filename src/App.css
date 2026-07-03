@@ -1,14 +1,11 @@
 header {
   background-color: black;
-
+  padding: 0.5rem 0;
 }
-
-
 
 .header-logo {
   width: 300px;
   height: 300px;
-  
 }
 
 .header-title {
@@ -19,6 +16,18 @@ header {
 .header-subtitle {
   font-size: 0.95rem;
   color: #ced4da;
+}
+
+.home-intro-text {
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.home-highlight {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #495057;
+  max-width: 720px;
 }
 
 .header-nav .nav-link {
@@ -135,7 +144,7 @@ nav a.active {
   border-bottom: 2px solid #ffffff;
 }
 
-/* Product detail modal styles */
+
 .product-modal {
   position: fixed;
   inset: 0;

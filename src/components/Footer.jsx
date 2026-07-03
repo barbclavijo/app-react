@@ -9,10 +9,10 @@ const Footer = () => {
                         <div className='footer-brand'>ComicGood</div>
                         <p className='footer-text'>Comics y coleccionables con un diseño moderno y una experiencia visual agradable.</p>
                         <div className='social-links'>
-                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" className="social-link"><i className="fab fa-twitter"></i></a>
+                            <a href="#" className="social-link"><i className="fab fa-facebook"></i></a>
+                            <a href="#" className="social-link"><i className="fab fa-instagram"></i></a>
+                            <a href="#" className="social-link"><i className="fab fa-linkedin"></i></a>
                         </div>
                     </div>
                 </div>

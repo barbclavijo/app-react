@@ -1,16 +1,16 @@
 [
   {
     "id": 1,
-    "nombre": "Admin",
-    "email": "admin@local",
-    "password": "admin123",
+    "nombre": "Barbara L Clavijo",
+    "email": "admin@comicgood.com",
+    "password": "1234",
     "role": "admin"
   },
   {
     "id": 2,
     "nombre": "Usuario",
-    "email": "user@local",
-    "password": "user123",
+    "email": "usuario@gmail.com",
+    "password": "1234",
     "role": "user"
   }
 ]
