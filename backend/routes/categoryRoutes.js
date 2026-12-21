@@ -1,5 +1,7 @@
 import express from 'express';
 import { categoryModel } from '../models/categoryModel.js';
+import { verifyToken } from '../middlewares/authMiddleware.js'
+
 
 const router = express.Router();
 
@@ -13,7 +15,7 @@ router.get('/', async (req, res) => {
     }
 });
 
-router.post('/', async (req, res) => {
+router.post('/', verifyToken, async (req, res) => {
     try {
         const newCategory = new categoryModel(req.body);
         const data = await newCategory.save();
@@ -37,7 +39,7 @@ router.get('/:id', async (req, res) => {
     }
 });
 
-router.put('/:id', async (req, res) => {
+router.put('/:id', verifyToken, async (req, res) => {
     try {
         const category = await categoryModel.findByIdAndUpdate(req.params.id, req.body);
         if (category) {
@@ -50,7 +52,7 @@ router.put('/:id', async (req, res) => {
     }
 });
 
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', verifyToken, async (req, res) => {
     try {
         const category = await categoryModel.findByIdAndDelete(req.params.id);
         if (category) {
