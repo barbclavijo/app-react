@@ -4,8 +4,10 @@ import { useProducts } from '../context/ProductsContext'
 
 const Detail = () => {
   const { id } = useParams()
-  const { findProductById } = useProducts()
+  const { findProductById, loading } = useProducts()
   const product = findProductById(id)
+
+  if (loading) return <main className='container py-5'>Cargando...</main>
 
   if (!product) {
     return (

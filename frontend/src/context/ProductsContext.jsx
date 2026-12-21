@@ -1,29 +1,52 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
-import productsSeed from '../data/products.json'
+import { AuthContext } from './AuthContext'
 
 const ProductsContext = createContext()
-const STORAGE_KEY = 'products_v1'
+const API_URL = `${import.meta.env.VITE_API_URL}/products`
 
 const ProductsProvider = ({ children }) => {
-  const [products, setProducts] = useState(productsSeed)
+  const { token } = useContext(AuthContext)
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
 
-  const addProduct = (product) => {
-    const nextId = products.reduce((maxId, item) => Math.max(maxId, item.id), 0) + 1
-    setProducts((current) => [{ ...product, id: nextId }, ...current])
+  const getProducts = async () => {
+    try {
+      const response = await fetch(API_URL)
+      const data = await response.json()
+      setProducts(data.data)
+    } catch (error) {
+      console.error(error)
+    } finally {
+      setLoading(false)
+    }
   }
 
-  const updateProduct = (product) => {
-    setProducts((current) => current.map((item) => (item.id === product.id ? product : item)))
+  useEffect(() => {
+    getProducts()
+  }, [])
+
+  const sendRequest = async (url, method, body) => {
+    const response = await fetch(url, {
+      method,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: body ? JSON.stringify(body) : undefined
+    })
+    const data = await response.json()
+    if (!response.ok) throw new Error(data.message || 'No se pudo completar la operación')
+    await getProducts()
   }
 
-  const deleteProduct = (id) => {
-    setProducts((current) => current.filter((item) => item.id !== id))
-  }
+  const addProduct = (product) => sendRequest(API_URL, 'POST', product)
+  const updateProduct = (product) => sendRequest(`${API_URL}/${product._id}`, 'PUT', product)
+  const deleteProduct = (id) => sendRequest(`${API_URL}/${id}`, 'DELETE')
 
-  const findProductById = (id) => products.find((item) => String(item.id) === String(id))
+  const findProductById = (id) => products.find((item) => item._id === id)
 
   return (
-    <ProductsContext.Provider value={{ products, addProduct, updateProduct, deleteProduct, findProductById }}>
+    <ProductsContext.Provider value={{ products, loading, addProduct, updateProduct, deleteProduct, findProductById }}>
       {children}
     </ProductsContext.Provider>
   )

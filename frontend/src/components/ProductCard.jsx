@@ -15,7 +15,7 @@ const ProductCard = ({ product }) => {
           <h5 className='card-title'>{product.nombre}</h5>
           <div className='mt-auto d-flex justify-content-between align-items-center'>
             <span className='fw-bold text-primary'>{priceText}</span>
-            <Link to={`/detail/${product.id}`} className='btn btn-sm btn-outline-primary'>Ver detalle</Link>
+            <Link to={`/detail/${product._id}`} className='btn btn-sm btn-outline-primary'>Ver detalle</Link>
           </div>
         </div>
       </div>

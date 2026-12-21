@@ -1,6 +1,5 @@
 import React, { useState, useContext } from 'react'
 import { useNavigate } from 'react-router-dom'
-import users from '../data/users.json'
 import { AuthContext } from '../context/AuthContext'
 
 const Login = () => {
@@ -11,19 +10,38 @@ const Login = () => {
   const [error, setError] = useState('')
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value })
+  
+const handleSubmit = async (e) => {
+  e.preventDefault()
+  setError('')
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    const found = users.find((u) => u.email === form.email && u.password === form.password)
-    if (!found) {
-      setError('Credenciales inválidas')
-      return
-    }
-
-    login({ id: found.id, nombre: found.nombre, email: found.email, role: found.role })
-    navigate('/')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    setError('Ingresá un email válido')
+    return
+  }
+  if (!form.password) {
+    setError('La contraseña es obligatoria')
+    return
   }
 
+  try {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/users/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form)
+    })
+    const data = await response.json()
+    if (!response.ok) {
+      setError(data.message || 'No se pudo iniciar sesión')
+      return
+    }
+    login(data.token)
+    navigate('/')
+  } catch (error) {
+    console.error(error)
+    setError('No se pudo conectar con el servidor')
+  }
+}
   return (
     <main className='container py-5'>
       <div className='row justify-content-center'>

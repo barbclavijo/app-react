@@ -1,32 +1,30 @@
-
 import { createContext, useState } from 'react'
+import { jwtDecode } from 'jwt-decode'
 
 const AuthContext = createContext()
 
+const getUserFromToken = (token) => {
+    try {
+        const decoded = jwtDecode(token)
+        if (decoded.exp * 1000 < Date.now()) return null
+        return decoded
+    } catch {
+        return null
+    }
+}
+
 const AuthProvider = ({ children }) => {
-    const tokenStorage = localStorage.getItem('token')
+    const [token, setToken] = useState(localStorage.getItem('token') || '')
+    const user = getUserFromToken(token)
 
-   
-    const [token, setToken] = useState(tokenStorage || '')
-    const [user, setUser] = useState(() => {
-        try {
-            return tokenStorage ? JSON.parse(atob(tokenStorage)) : null
-        } catch (e) {
-            return null
-        }
-    })
-
-    const login = (userObj) => {
-        const tokenValue = btoa(JSON.stringify(userObj))
-        setToken(tokenValue)
-        localStorage.setItem('token', tokenValue)
-        setUser(userObj)
+    const login = (newToken) => {
+        localStorage.setItem('token', newToken)
+        setToken(newToken)
     }
 
     const logout = () => {
-        setToken('')
         localStorage.removeItem('token')
-        setUser(null)
+        setToken('')
     }
 
     const isAuthenticated = !!user

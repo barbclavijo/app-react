@@ -9,18 +9,26 @@ const Dashboard = () => {
   const [editing, setEditing] = useState(null)
   const [adding, setAdding] = useState(false)
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     if (!window.confirm('¿Eliminar producto?')) return
-    deleteProduct(id)
+    try {
+      await deleteProduct(id)
+    } catch (error) {
+      alert(error.message)
+    }
   }
 
-  const handleSave = (product) => {
-    if (product.id) {
-      updateProduct(product)
-      setEditing(null)
-    } else {
-      addProduct(product)
-      setAdding(false)
+  const handleSave = async (product) => {
+    try {
+      if (product._id) {
+        await updateProduct(product)
+        setEditing(null)
+      } else {
+        await addProduct(product)
+        setAdding(false)
+      }
+    } catch (error) {
+      alert(error.message)
     }
   }
 
@@ -48,7 +56,7 @@ const Dashboard = () => {
 
           <div className='row g-3'>
             {products.map((prod) => (
-              <div key={prod.id} className='col-12 col-md-6'>
+              <div key={prod._id} className='col-12 col-md-6'>
                 <div className='card'>
                   <div className='row g-0 align-items-center'>
                     <div className='col-4'>
@@ -60,7 +68,7 @@ const Dashboard = () => {
                         <p className='card-text text-muted'>{prod.descripcion.substring(0, 100)}...</p>
                         <div className='d-flex gap-2'>
                           <button className='btn btn-sm btn-primary' onClick={() => setEditing(prod)}>Editar</button>
-                          <button className='btn btn-sm btn-danger' onClick={() => handleDelete(prod.id)}>Eliminar</button>
+                          <button className='btn btn-sm btn-danger' onClick={() => handleDelete(prod._id)}>Eliminar</button>
                         </div>
                       </div>
                     </div>
