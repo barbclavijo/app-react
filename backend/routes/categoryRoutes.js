@@ -41,7 +41,7 @@ router.get('/:id', async (req, res) => {
 
 router.put('/:id', verifyToken, async (req, res) => {
     try {
-        const category = await categoryModel.findByIdAndUpdate(req.params.id, req.body);
+        const category = await categoryModel.findByIdAndUpdate(req.params.id, req.body, { returnDocument: 'after', runValidators: true });
         if (category) {
             return res.json({ status: 'success', data: category });
         }
