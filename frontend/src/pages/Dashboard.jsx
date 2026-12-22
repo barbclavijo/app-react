@@ -1,32 +1,17 @@
-import React, { useContext, useState } from 'react'
+import React, { useContext } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { AuthContext } from '../context/AuthContext'
 import { useProducts } from '../context/ProductsContext'
-import ProductForm from '../components/ProductForm'
 
 const Dashboard = () => {
+  const navigate = useNavigate()
   const { user, isAdmin } = useContext(AuthContext)
-  const { products, addProduct, updateProduct, deleteProduct } = useProducts()
-  const [editing, setEditing] = useState(null)
-  const [adding, setAdding] = useState(false)
+  const { products, deleteProduct } = useProducts()
 
   const handleDelete = async (id) => {
     if (!window.confirm('¿Eliminar producto?')) return
     try {
       await deleteProduct(id)
-    } catch (error) {
-      alert(error.message)
-    }
-  }
-
-  const handleSave = async (product) => {
-    try {
-      if (product._id) {
-        await updateProduct(product)
-        setEditing(null)
-      } else {
-        await addProduct(product)
-        setAdding(false)
-      }
     } catch (error) {
       alert(error.message)
     }
@@ -42,17 +27,9 @@ const Dashboard = () => {
           <div className='d-flex justify-content-between align-items-center mb-3'>
             <h4>Gestión de productos</h4>
             <div>
-              <button className='btn btn-success' onClick={() => setAdding(true)}>Agregar producto</button>
+              <button className='btn btn-success' onClick={() => navigate('/dashboard/nuevo')}>Agregar producto</button>
             </div>
           </div>
-
-          {(adding || editing) && (
-            <div className='card mb-4'>
-              <div className='card-body'>
-                <ProductForm initial={editing || null} onCancel={() => { setAdding(false); setEditing(null); }} onSave={handleSave} />
-              </div>
-            </div>
-          )}
 
           <div className='row g-3'>
             {products.map((prod) => (
@@ -67,7 +44,7 @@ const Dashboard = () => {
                         <h5 className='card-title'>{prod.nombre}</h5>
                         <p className='card-text text-muted'>{prod.descripcion.substring(0, 100)}...</p>
                         <div className='d-flex gap-2'>
-                          <button className='btn btn-sm btn-primary' onClick={() => setEditing(prod)}>Editar</button>
+                          <button className='btn btn-sm btn-primary' onClick={() => navigate(`/dashboard/editar/${prod._id}`)}>Editar</button>
                           <button className='btn btn-sm btn-danger' onClick={() => handleDelete(prod._id)}>Eliminar</button>
                         </div>
                       </div>

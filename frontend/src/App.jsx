@@ -10,6 +10,8 @@ import Dashboard from './pages/Dashboard'
 import Detail from './pages/Detail'
 import NotFound from './pages/NotFound'
 import ProtectedRoute from './components/ProtectedRoute'
+import ProductCreate from './pages/ProductCreate'
+import ProductEdit from './pages/ProductEdit'
 
 function App() {
   return (
@@ -21,6 +23,8 @@ function App() {
         <Route path='/contact' element={<Contact />} />
         <Route path='/login' element={<Login />} />
         <Route path='/dashboard' element={<ProtectedRoute adminOnly={true}><Dashboard /></ProtectedRoute>} />
+        <Route path='/dashboard/nuevo' element={<ProtectedRoute adminOnly={true}><ProductCreate /></ProtectedRoute>} />
+        <Route path='/dashboard/editar/:id' element={<ProtectedRoute adminOnly={true}><ProductEdit /></ProtectedRoute>} />
         <Route path='/detail/:id' element={<Detail />} />
         <Route path='*' element={<NotFound />} />
       </Routes>
